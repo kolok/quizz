@@ -1,0 +1,18 @@
+---
+description: Next.js / Socket.IO / Drizzle conventions when editing Quizz application code
+globs: src/**/*,server.ts,drizzle/**/*,scripts/**/*,tests/**/*
+alwaysApply: false
+---
+
+# Application (rappel)
+
+Détail : [AGENTS.md](../../AGENTS.md). Skills par domaine : `quizz-overview` (index), `quizz-nextjs`,
+`quizz-realtime`, `quizz-data`, `quizz-ui`, `quizz-deploy`, `quizz-testing`.
+
+- Next.js 16 : `PageProps<"/route">`, `params` / `searchParams` sont des promesses, docs dans `node_modules/next/dist/docs/`.
+- Serveur personnalisé (`server.ts`) : Next.js + Socket.IO dans un seul processus ; le moteur est `src/server/game.ts`.
+- Règles du jeu, chrono et points calculés **côté serveur** ; les clients ne reçoivent que des instantanés.
+- Server Actions : `getCurrentUser()` puis filtre `ownerId` / `hostId`.
+- Schéma : `src/db/schema.ts` puis `make migrate-dev name=…` (jamais `drizzle-kit push` sur une base partagée).
+- Textes en français ; `/play` d'abord pour mobile (390 px).
+- Qualité : `make check` (= `pnpm verify` : typecheck + format + lint + tests) ; `make fix` ; parcours UI : `make e2e`.

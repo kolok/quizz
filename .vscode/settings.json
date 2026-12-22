@@ -1,0 +1,42 @@
+{
+  // TypeScript from the project (same version as `pnpm typecheck`)
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+  "typescript.preferences.importModuleSpecifier": "non-relative",
+  "js/ts.implicitProjectConfig.checkJs": false,
+
+  // Formatting: Prettier on save, ESLint fixes on save
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+  "prettier.requireConfig": true,
+  "eslint.useFlatConfig": true,
+  "[makefile]": {
+    "editor.insertSpaces": false,
+    "editor.formatOnSave": false
+  },
+
+  // Tailwind CSS v4 (CSS-first config in src/app/globals.css)
+  "files.associations": {
+    "*.css": "tailwindcss"
+  },
+  "tailwindCSS.experimental.configFile": "src/app/globals.css",
+
+  // pnpm
+  "npm.packageManager": "pnpm",
+
+  // Keep generated files out of search and the file watcher
+  "search.exclude": {
+    "**/node_modules": true,
+    ".next": true,
+    "pnpm-lock.yaml": true,
+    "drizzle/meta": true,
+    "test-results": true,
+    "playwright-report": true
+  },
+  "files.watcherExclude": {
+    "**/.next/**": true
+  }
+}

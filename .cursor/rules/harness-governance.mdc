@@ -1,0 +1,22 @@
+---
+description: Quizz agent harness — delegation, skills, git policy, harness maintenance (Cursor + Claude)
+alwaysApply: true
+---
+
+# Harnais agent Quizz
+
+Lire [HARNESS.md](../../HARNESS.md) (harnais) et [AGENTS.md](../../AGENTS.md) (stack, commandes, conventions).
+
+## Délégation
+
+Les **tâches simples** (recherche de fichiers, lint, format, tests ciblés, textes) vont à des **modèles plus légers mais suffisants** ou au sous-agent `explore`. Le modèle principal reste pour l'architecture, la sécurité (auth), le moteur de partie, le schéma et le déploiement.
+
+Skills : `agents/skills/` (aussi chargés via `.cursor/skills` et `.claude/skills`). Commencer par `quizz-overview`, qui indexe les skills par domaine (`quizz-nextjs`, `quizz-realtime`, `quizz-data`, `quizz-ui`, `quizz-deploy`, `quizz-testing`) ; transverses : `delegate-tasks`, `harness-sync`, `no-git-writes`.
+
+## Git (interdit)
+
+**Aucune commande git/gh en écriture** : pas de `commit`, `push`, `add`, rebase, merge… Lecture seule (`status`, `diff`, `log`). L'agent peut proposer un message et des commandes sans les exécuter. Skill `no-git-writes`, hook `git-no-write.sh`.
+
+## Après modification de code
+
+Si un fichier structurant change (`package.json`, Makefile, docker, `.env.example`, schéma, auth, moteur de partie), appliquer le skill **harness-sync** avec [agents/harness-manifest.json](../../agents/harness-manifest.json). Ne pas ignorer les rappels du hook `harness-sync-check`.

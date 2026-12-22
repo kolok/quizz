@@ -1,0 +1,91 @@
+{
+  "version": 2,
+  "description": "Quizz harness files and the patterns (relative to the project root) that trigger a harness review after a code change. Read by .claude/hooks/post-edit.mjs and .cursor/hooks/harness-sync-check.py.",
+  "harness_paths": [
+    "HARNESS.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    ".claude/CLAUDE.md",
+    ".claude/settings.json",
+    ".claude/hooks/",
+    ".claude/skills",
+    "agents/harness-manifest.json",
+    "agents/skills/",
+    ".cursor/hooks.json",
+    ".cursor/hooks/",
+    ".cursor/rules/",
+    ".cursor/skills",
+    ".husky/"
+  ],
+  "triggers": [
+    {
+      "id": "tooling",
+      "pattern": "^(package\\.json|pnpm-workspace\\.yaml|Makefile|scripts/|\\.nvmrc|next\\.config\\.ts|eslint\\.config\\.mjs|\\.prettierrc|vitest\\.config\\.mts|playwright\\.config\\.ts|drizzle\\.config\\.ts)",
+      "suggest_updates": [
+        "AGENTS.md",
+        "agents/skills/quizz-testing/SKILL.md",
+        "agents/skills/quizz-overview/SKILL.md",
+        ".claude/settings.json",
+        ".cursor/rules/app-stack.mdc",
+        "README.md"
+      ],
+      "reason": "Commands, scripts, dependencies or build/test tooling changed."
+    },
+    {
+      "id": "infra",
+      "pattern": "^(docker-compose\\.yml|Dockerfile|\\.dockerignore|\\.env\\.example|server\\.ts|src/app/up/|\\.github/|\\.vscode/)",
+      "suggest_updates": [
+        "AGENTS.md",
+        "README.md",
+        "HARNESS.md",
+        "agents/skills/quizz-deploy/SKILL.md",
+        "agents/skills/quizz-testing/SKILL.md"
+      ],
+      "reason": "Infrastructure, image, environment variables, health check, CI/release or editor settings changed."
+    },
+    {
+      "id": "data-model",
+      "pattern": "^(src/db/|drizzle/|scripts/(seed|migrate)\\.ts|src/lib/quizzes\\.ts)",
+      "suggest_updates": ["AGENTS.md", "agents/skills/quizz-data/SKILL.md"],
+      "reason": "Data model, migrations, seed or quiz loaders changed."
+    },
+    {
+      "id": "access-control",
+      "pattern": "^src/(lib/auth(-core)?\\.ts|app/actions/auth\\.ts)$",
+      "suggest_updates": [
+        "AGENTS.md",
+        "agents/skills/quizz-nextjs/SKILL.md",
+        ".cursor/rules/app-stack.mdc"
+      ],
+      "reason": "Authentication or sessions changed (pages, Server Actions and sockets share them)."
+    },
+    {
+      "id": "realtime",
+      "pattern": "^src/(server/|lib/(game-types|scoring|nicknames|socket-client|use-countdown)\\.ts|app/(live|play)/)",
+      "suggest_updates": ["AGENTS.md", "agents/skills/quizz-realtime/SKILL.md"],
+      "reason": "Game engine, socket protocol, scoring or the host/player screens changed."
+    },
+    {
+      "id": "ui",
+      "pattern": "^(src/components/|src/app/globals\\.css|src/lib/(themes|sound)\\.ts)",
+      "suggest_updates": ["agents/skills/quizz-ui/SKILL.md"],
+      "reason": "Shared components, theme, utilities or sound changed."
+    },
+    {
+      "id": "tests",
+      "pattern": "^tests/e2e/helpers\\.ts$",
+      "suggest_updates": ["agents/skills/quizz-testing/SKILL.md"],
+      "reason": "E2E helpers changed."
+    },
+    {
+      "id": "agent-docs",
+      "pattern": "^(AGENTS|CLAUDE|HARNESS)\\.md$",
+      "suggest_updates": [
+        "agents/harness-manifest.json",
+        "agents/skills/quizz-overview/SKILL.md",
+        ".cursor/rules/harness-governance.mdc"
+      ],
+      "reason": "Agent documentation changed — keep the manifest, overview skill and rules aligned."
+    }
+  ]
+}

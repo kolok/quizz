@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "command": ".cursor/hooks/session-start.sh"
+      }
+    ],
+    "postToolUse": [
+      {
+        "command": ".cursor/hooks/harness-sync-check.sh",
+        "matcher": "Write|StrReplace"
+      }
+    ],
+    "subagentStart": [
+      {
+        "command": ".cursor/hooks/subagent-delegation.sh"
+      }
+    ],
+    "beforeShellExecution": [
+      {
+        "command": ".cursor/hooks/git-no-write.sh",
+        "matcher": "git |gh ",
+        "failClosed": false
+      }
+    ]
+  }
+}

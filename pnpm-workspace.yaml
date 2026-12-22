@@ -1,0 +1,13 @@
+# pnpm settings (single-package repository).
+
+# Dependencies allowed to run install scripts (pnpm blocks the others).
+# esbuild (used by tsx and drizzle-kit) checks its binary; sharp is Next.js image optimization (unused).
+allowBuilds:
+  esbuild: true
+  sharp: false
+  unrs-resolver: false
+
+# eslint-config-next's plugins do not declare ESLint 10 yet (they work with it).
+peerDependencyRules:
+  allowedVersions:
+    eslint: "10"

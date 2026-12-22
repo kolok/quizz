@@ -1,0 +1,12 @@
+{
+  // Workspace recommendations for the Quizz stack (Next.js, TypeScript, Tailwind v4, Vitest, Playwright).
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "bradlc.vscode-tailwindcss",
+    "vitest.explorer",
+    "ms-playwright.playwright",
+    "ms-azuretools.vscode-containers"
+  ],
+  "unwantedRecommendations": []
+}
